@@ -15,6 +15,15 @@ GODOT_V=$($GODOT_BIN --version)
 echo "Building with $GODOT_V (binary path:$GODOT_PATH)"
 echo ""
 
+# Warn if the Godot binary is a different version from the one in project.godot
+PROJECT_GODOT_V=$(grep '^config/features=' project.godot | grep -oE '"[0-9]+\.[0-9]+"' | head -n 1 | tr -d '"' || true)
+BINARY_GODOT_V=$(echo "$GODOT_V" | grep -oE '^[0-9]+\.[0-9]+' || true)
+if [ -n "$PROJECT_GODOT_V" ] && [ "$PROJECT_GODOT_V" != "$BINARY_GODOT_V" ]; then
+  echo "Warning: project.godot is set up for Godot $PROJECT_GODOT_V, but '$GODOT_BIN' is Godot $GODOT_V."
+  echo "The exported game may not work as expected."
+  echo ""
+fi
+
 # Derive export name
 PROJECT_NAME=$(grep '^config/name=' project.godot | sed -E 's/config\/name="([^"]+)"/\1/')
 GAME_VERSION=$(grep '^config/version=' project.godot | sed -E 's/config\/version="([^"]+)"/\1/')
