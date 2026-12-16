@@ -89,6 +89,9 @@ func _on_AnimationPlayer_animation_started(anim_name):
 		emit_signal("transition_started", anim_name)
 		if config.pause_scenes_on_transitions:
 			get_tree().paused = true
+	elif anim_name == "transition-out":
+		if config.pause_scenes_on_transitions and config.unpause_on_transition_out_start:
+			get_tree().paused = false
 
 
 # Prevents all inputs while a graphic transition is playing.

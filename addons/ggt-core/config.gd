@@ -8,6 +8,11 @@ extends Resource
 ## loaded scene.
 @export var pause_scenes_on_transitions = true
 
+## When [member pause_scenes_on_transitions] is enabled, un-pauses the scene tree
+## as soon as the transition-out animation starts, instead of waiting for it to finish.
+## This lets the new scene start running while it fades in.
+@export var unpause_on_transition_out_start = false
+
 ## Marks every input as handled during graphical transitions.
 ## This avoids user misclick (mis-interact) with game elements.
 @export var prevent_input_on_transitions = true
